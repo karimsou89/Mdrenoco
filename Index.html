@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Co Reno M&D - منصة الترميم المستدام</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2ecc71;
+            --secondary-color: #27ae60;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --text-light: #7f8c8d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+            margin-left: 10px;
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--dark-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .search-bar {
+            display: flex;
+            max-width: 600px;
+            margin-top: 2rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            padding: 0 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background-color: var(--light-color);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        /* Marketplace Section */
+        .marketplace {
+            padding: 5rem 2rem;
+            background-color: #f9f9f9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .product-info p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .eco-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 5rem 2rem;
+            background-color: white;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1);
+            background-color: var(--secondary-color);
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .step p {
+            color: var(--text-light);
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--light-color);
+            z-index: 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 2rem;
+            background-color: #f9f9f9;
+        }
+
+        .testimonials-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial {
+            min-width: 100%;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .testimonial-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-content::before {
+            content: '\201C';
+            font-size: 5rem;
+            color: var(--light-color);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 1rem;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.3rem;
+            color: var(--dark-color);
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-rating {
+            color: #f39c12;
+            margin-top: 0.5rem;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background-color: var(--primary-color);
+        }
+
+        /* Partners Section */
+        .partners {
+            padding: 5rem 2rem;
+            background-color: white;
+        }
+
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .partner-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        .partner-logo img {
+            max-height: 100%;
+            max-width: 150px;
+            object-fit: contain;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .cta .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        .btn-white:hover {
+            background-color: #f1f1f1;
+        }
+
+        .btn-transparent {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-transparent:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .footer-logo span {
+            color: var(--primary-color);
+        }
+
+        .footer-about p {
+            margin-bottom: 1.5rem;
+            color: #bdc3c7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #bdc3c7;
+        }
+
+        .footer-contact i {
+            margin-left: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: relative;
+            margin-right: 1rem;
+        }
+
+        .language-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            padding: 0.5rem 0;
+            min-width: 120px;
+            display: none;
+            z-index: 100;
+        }
+
+        .language-switcher:hover .language-dropdown {
+            display: block;
+        }
+
+        .language-dropdown a {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .language-dropdown a:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--dark-color);
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .close-mobile-menu {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+        }
+
+        .mobile-nav li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-auth-buttons {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .steps {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .steps::before {
+                display: none;
+            }
+
+            .step {
+                display: flex;
+                text-align: right;
+                gap: 1.5rem;
+            }
+
+            .step-number {
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .step-content {
+                text-align: right;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul, .auth-buttons {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-bar input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+
+            .search-bar button {
+                border-radius: 4px;
+                padding: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-container {
+                padding: 1rem;
+            }
+
+            .hero {
+                padding: 0 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .features, .marketplace, .how-it-works, .testimonials, .partners, .cta {
+                padding: 3rem 1rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-content {
+                text-align: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.8s;
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 6rem auto 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+
+        /* Dashboard Styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .sidebar-menu i {
+            margin-left: 0.5rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .dashboard-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* User Profile */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 2rem;
+            border: 5px solid var(--light-color);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-rating {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .status-planning {
+            background-color: #f1c40f;
+            color: #fff;
+        }
+
+        .status-in-progress {
+            background-color: #3498db;
+            color: #fff;
+        }
+
+        .status-completed {
+            background-color: #2ecc71;
+            color: #fff;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Messages */
+        .messages-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.5rem;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .conversations-list {
+            border-right: 1px solid #eee;
+            height: 600px;
+            overflow-y: auto;
+        }
+
+        .conversation {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .conversation:hover, .conversation.active {
+            background-color: var(--light-color);
+        }
+
+        .conversation-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .conversation-user {
+            display: flex;
+            align-items: center;
+        }
+
+        .conversation-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 0.5rem;
+        }
+
+        .conversation-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .conversation-time {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .conversation-preview {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .message-view {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .message-header {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .message-header h3 {
+            margin-bottom: 0;
+        }
+
+        .message-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            max-width: 70%;
+        }
+
+        .message.received {
+            margin-right: auto;
+        }
+
+        .message.sent {
+            margin-left: auto;
+            text-align: left;
+        }
+
+        .message-content {
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: var(--light-color);
+            position: relative;
+        }
+
+        .message.sent .message-content {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .message.sent .message-time {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .message-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .message-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+
+        .message-input button {
+            padding: 0 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .message-input button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Marketplace Page */
+        .marketplace-filters {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-group {
+            flex: 1;
+            margin-right: 1.5rem;
+        }
+
+        .filter-group:last-child {
+            margin-right: 0;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Education Page */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .education-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .education-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .education-card:hover .education-image img {
+            transform: scale(1.05);
+        }
+
+        .education-info {
+            padding: 1.5rem;
+        }
+
+        .education-category {
+            display: inline-block;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .education-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Support Page */
+        .support-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 2rem;
+        }
+
+        .support-tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .support-tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .support-tab:hover:not(.active) {
+            border-bottom-color: #ddd;
+        }
+
+        .support-content {
+            display: none;
+        }
+
+        .support-content.active {
+            display: block;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding-bottom: 1.5rem;
+            max-height: 500px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+        }
+
+        /* Partners Page */
+        .partner-card {
+            display: flex;
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .partner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .partner-logo-large {
+            width: 150px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .partner-logo-large img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .partner-info {
+            flex: 1;
+        }
+
+        .partner-offer {
+            background-color: var(--light-color);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: var(--shadow);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-leaf"></i>
+                Co <span>Reno</span> M&D
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+                    <li><a href="#" onclick="showPage('marketplace')">السوق</a></li>
+                    <li><a href="#" onclick="showPage('education')">التوعية</a></li>
+                    <li><a href="#" onclick="showPage('partners')">الشركاء</a></li>
+                </ul>
+            </nav>
+
+            <div class="auth-buttons">
+                <div class="language-switcher">
+                    <button class="language-btn">
+                        <i class="fas fa-globe"></i>
+                        العربية
+                    </button>
+                    <div class="language-dropdown">
+                        <a href="#">English</a>
+                        <a href="#">Français</a>
+                        <a href="#">Español</a>
+                    </div>
+                </div>
+                <button class="btn btn-outline" onclick="showPage('login')">تسجيل الدخول</button>
+                <button class="btn btn-primary" onclick="showPage('register')">إنشاء حساب</button>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-leaf"></i>
+                Co <span>Reno</span> M&D
+            </a>
+            <button class="close-mobile-menu" id="closeMobileMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <ul>
+            <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+            <li><a href="#" onclick="showPage('marketplace')">السوق</a></li
+            <li><a href="#" onclick="showPage('education')">التوعية</a></li>
+            <li><a href="#" onclick="showPage('partners')">الشركاء</a></li>
+            <li><a href="#" onclick="showPage('messages')">الرسائل</a></li>
+            <li><a href="#" onclick="showPage('support')">الدعم</a></li>
+        </ul>
+
+        <div class="mobile-auth-buttons">
+            <button class="btn btn-outline" onclick="showPage('login')">تسجيل الدخول</button>
+            <button class="btn btn-primary" onclick="showPage('register')">إنشاء حساب</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Home Page -->
+    <div class="page active" id="home-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content fade-in">
+                <h1>منصة التعاون للترميم الاقتصادي <span>الصديق للبيئة</span></h1>
+                <p>نوفر حلولاً مستدامة واقتصادية لعمليات الترميم والتجديد، مع الحفاظ على البيئة ودعم الاقتصاد المحلي.</p>
+                
+                <div class="search-bar delay-1">
+                    <input type="text" placeholder="ابحث عن مواد بناء، مقاولين، أو خدمات...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="section-title fade-in">
+                <h2>لماذا تختار منصتنا؟</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card fade-in delay-1">
+                    <i class="fas fa-recycle"></i>
+                    <h3>حلول صديقة للبيئة</h3>
+                    <p>نقدم مواد وخدمات بناء مستدامة تقلل من البصمة الكربونية وتدعم الاقتصاد الدائري.</p>
+                </div>
+
+                <div class="feature-card fade-in delay-2">
+                    <i class="fas fa-wallet"></i>
+                    <h3>توفير في التكاليف</h3>
+                    <p>وفر حتى 30% من تكاليف الترميم مع الحفاظ على الجودة باستخدام مواد معاد تدويرها.</p>
+                </div>
+
+                <div class="feature-card fade-in delay-3">
+                    <i class="fas fa-users"></i>
+                    <h3>مجتمع متعاون</h3>
+                    <p>انضم إلى مجتمع من المهنيين وأصحاب المنازل الذين يشاركونك نفس القيم البيئية.</p>
+                </div>
+
+                <div class="feature-card fade-in delay-4">
+                    <i class="fas fa-award"></i>
+                    <h3>جودة مضمونة</h3>
+                    <p>جميع الموردين والمقاولين على المنصة يتم التحقق منهم ومراجعتهم من قبل المستخدمين.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section class="marketplace">
+            <div class="section-title fade-in">
+                <h2>استكشف سوقنا المستدام</h2>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card fade-in delay-1">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="مواد بناء معاد تدويرها">
+                    </div>
+                    <div class="product-info">
+                        <h3>ألواح خشب معاد تدويره</h3>
+                        <p>خشب عالي الجودة معاد تدويره من مصادر مستدامة</p>
+                        <span class="product-price">75 دج/المتر</span>
+                        <span class="eco-badge">وفر 15%</span>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in delay-2">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="طلاء صديق للبيئة">
+                    </div>
+                    <div class="product-info">
+                        <h3>طلاء خالي من المركبات العضوية</h3>
+                        <p>طلاء صحي وصديق للبيئة خالي من المواد الضارة</p>
+                        <span class="product-price">120 دج/العلبة</span>
+                        <span class="eco-badge">صديق للبيئة</span>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in delay-3">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="خدمات ترميم">
+                    </div>
+                    <div class="product-info">
+                        <h3>خدمات ترميم متكاملة</h3>
+                        <p>فريق متخصص في الترميم باستخدام مواد مستدامة</p>
+                        <span class="product-price">يبدأ من 500 دج</span>
+                        <span class="eco-badge">عروض خاصة</span>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in delay-4">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="أرضيات مستدامة">
+                    </div>
+                    <div class="product-info">
+                        <h3>أرضيات من الخشب المعاد تدويره</h3>
+                        <p>أرضيات عالية الجودة من مصادر مستدامة</p>
+                        <span class="product-price">200 دج/المتر</span>
+                        <span class="eco-badge">الأكثر مبيعاً</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center fade-in" style="margin-top: 3rem;">
+                <button class="btn btn-primary" onclick="showPage('marketplace')">عرض المزيد</button>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="section-title fade-in">
+                <h2>كيف تعمل المنصة؟</h2>
+            </div>
+
+            <div class="steps">
+                <div class="step fade-in delay-1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>سجل مشروعك</h3>
+                        <p>أنشئ حساباً وحدد متطلبات مشروع الترميم الخاص بك</p>
+                    </div>
+                </div>
+
+                <div class="step fade-in delay-2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>استقبل العروض</h3>
+                        <p>احصل على عروض من مقاولين وموردين معتمدين</p>
+                    </div>
+                </div>
+
+                <div class="step fade-in delay-3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>اختر الحل الأمثل</h3>
+                        <p>قارن بين العروض واختر ما يناسب ميزانيتك وقيمك البيئية</p>
+                    </div>
+                </div>
+
+                <div class="step fade-in delay-4">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>تابع المشروع</h3>
+                        <p>استخدم أدواتنا لمتابعة تقدم العمل والدفع الآمن</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="section-title fade-in">
+                <h2>آراء عملائنا</h2>
+            </div>
+
+            <div class="testimonials-slider">
+                <div class="testimonials-container" id="testimonialsContainer">
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">لقد وفرت لي المنصة أكثر من 40% من تكاليف ترميم منزلي باستخدام مواد معاد تدويرها عالية الجودة. فريق الدعم كان متجاوباً في كل خطوة.</p>
+                            <div class="testimonial-author">
+                                <div class="author-info">
+                                    <h4>أحمد السليم</h4>
+                                    <p>مالك منزل - العاصمة</p>
+                                    <div class="testimonial-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="author-avatar">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="أحمد السليم">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">كثير من العملاء يبحثون عن حلول صديقة للبيئة، وهذه المنصة ساعدتني في الوصول إلى هؤلاء العملاء وتنمية عملي بشكل كبير.</p>
+                            <div class="testimonial-author">
+                                <div class="author-info">
+                                    <h4>سارة الناصر</h4>
+                                    <p>مقاولة - وهران</p>
+                                    <div class="testimonial-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="author-avatar">
+                                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="سارة الناصر">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">أدوات إدارة المشاريع ساعدتني في تنظيم عمليات الترميم بشكل أفضل، ووفرت علي الكثير من الوقت والجهد في التنسيق مع العملاء.</p>
+                            <div class="testimonial-author">
+                                <div class="author-info">
+                                    <h4>خالد الفهد</h4>
+                                    <p>مهندس ديكور - برج بوعريريج</p>
+                                    <div class="testimonial-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                                <div class="author-avatar">
+                                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="خالد الفهد">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-controls">
+                    <div class="slider-dot active" onclick="goToTestimonial(0)"></div>
+                    <div class="slider-dot" onclick="goToTestimonial(1)"></div>
+                    <div class="slider-dot" onclick="goToTestimonial(2)"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners Section -->
+        <section class="partners">
+            <div class="section-title fade-in">
+                <h2>شركاؤنا</h2>
+            </div>
+
+            <div class="partners-grid">
+                <div class="partner-logo fade-in delay-1">
+                    <img src="https://via.placeholder.com/150x60?text=Partner+1" alt="شريك 1">
+                </div>
+                <div class="partner-logo fade-in delay-2">
+                    <img src="https://via.placeholder.com/150x60?text=Partner+2" alt="شريك 2">
+                </div>
+                <div class="partner-logo fade-in delay-3">
+                    <img src="https://via.placeholder.com/150x60?text=Partner+3" alt="شريك 3">
+                </div>
+                <div class="partner-logo fade-in delay-4">
+                    <img src="https://via.placeholder.com/150x60?text=Partner+4" alt="شريك 4">
+                </div>
+                <div class="partner-logo fade-in delay-1">
+                    <img src="https://via.placeholder.com/150x60?text=Partner+5" alt="شريك 5">
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="fade-in">
+                <h2>جاهز لبدء مشروع الترميم الخاص بك؟</h2>
+                <p>انضم إلى مجتمعنا المتنامي من المهنيين وأصحاب المنازل الذين يهتمون بالبيئة ويبحثون عن حلول اقتصادية.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-white" onclick="showPage('register')">إنشاء حساب</button>
+                    <button class="btn btn-transparent" onclick="showPage('education')">تعرف أكثر</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Marketplace Page -->
+    <div class="page" id="marketplace-page">
+        <h1 class="page-title">سوق الترميم المستدام</h1>
+        
+        <div class="marketplace-filters">
+            <div class="filter-group">
+                <label for="category">التصنيف</label>
+                <select id="category">
+                    <option value="">جميع التصنيفات</option>
+                    <option value="materials">مواد بناء</option>
+                    <option value="services">خدمات</option>
+                    <option value="furniture">أثاث</option>
+                    <option value="tools">أدوات</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="location">الموقع</label>
+                <select id="location">
+                    <option value="">جميع المناطق</option>
+                    <option value="riyadh">العاصمة</option>
+                    <option value="jeddah">وهران</option>
+                    <option value="dammam">برج بوعريريج</option>
+                    <option value="khobar">سطيف</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="price-range">نطاق السعر</label>
+                <select id="price-range">
+                    <option value="">جميع الأسعار</option>
+                    <option value="0-500">حتى 500 دج</option>
+                    <option value="500-1000">500 - 1000 دج</option>
+                    <option value="1000-5000">1000 - 5000 دج</option>
+                    <option value="5000+">أكثر من 5000 دج</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="طلاء صديق للبيئة">
+                </div>
+                <div class="product-info">
+                    <h3>طلاء خالي من المركبات العضوية</h3>
+                    <p>طلاء صحي وصديق للبيئة خالي من المواد الضارة</p>
+                    <span class="product-price">120 دج/العلبة</span>
+                    <span class="eco-badge">صديق للبيئة</span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="أرضيات مستدامة">
+                </div>
+                <div class="product-info">
+                    <h3>أرضيات من الخشب المعاد تدويره</h3>
+                    <p>أرضيات عالية الجودة من مصادر مستدامة</p>
+                    <span class="product-price">200 دج/المتر</span>
+                    <span class="eco-badge">الأكثر مبيعاً</span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1605152276897-4f618f831968?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="إضاءة موفرة للطاقة">
+                </div>
+                <div class="product-info">
+                    <h3>لمبات LED موفرة للطاقة</h3>
+                    <p>إضاءة عالية الجودة بتقنية LED توفر حتى 80% من الطاقة</p>
+                    <span class="product-price">45 دج/القطعة</span>
+                    <span class="eco-badge">موفر للطاقة</span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="أثاث معاد تدويره">
+                </div>
+                <div class="product-info">
+                    <h3>طاولة قهوة من الخشب المعاد تدويره</h3>
+                    <p>تصميم عصري من مواد معاد تدويرها بنسبة 100%</p>
+                    <span class="product-price">350 دج</span>
+                    <span class="eco-badge">معاد تدويره</span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="مواد بناء معاد تدويرها">
+                </div>
+                <div class="product-info">
+                    <h3>ألواح خشب معاد تدويره</h3>
+                    <p>خشب عالي الجودة معاد تدويره من مصادر مستدامة</p>
+                    <span class="product-price">75 دج/المتر</span>
+                    <span class="eco-badge">وفر 15%</span>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="خدمات ترميم">
+                </div>
+                <div class="product-info">
+                    <h3>خدمة ترميم المطابخ</h3>
+                    <p>إعادة تأهيل المطابخ باستخدام مواد صديقة للبيئة</p>
+                    <span class="product-price">يبدأ من 2000 دج</span>
+                    <span class="eco-badge">خصم 10%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Page -->
+    <div class="page" id="projects-page">
+        <h1 class="page-title">إدارة المشاريع</h1>
+        
+        <div class="dashboard-grid">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> نظرة عامة</a></li>
+                    <li><a href="#"><i class="fas fa-plus-circle"></i> مشروع جديد</a></li>
+                    <li><a href="#"><i class="fas fa-tasks"></i> جميع المشاريع</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> الجدول الزمني</a></li>
+                    <li><a href="#"><i class="fas fa-file-invoice-dollar"></i> الفواتير</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> الفريق</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                </ul>
+            </div>
+            
+            <div class="dashboard-content">
+                <h2>مشاريعي النشطة</h2>
+                
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="ترميم غرفة المعيشة">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-status status-in-progress">قيد التنفيذ</span>
+                            <h3>ترميم غرفة المعيشة</h3>
+                            <p>إعادة تصميم غرفة المعيشة باستخدام مواد معاد تدويرها وأثاث مستدام</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 15 يوم متبقية</span>
+                                <span><i class="fas fa-dollar-sign"></i> 8,500 دج</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="تجديد المطبخ">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-status status-planning">في مرحلة التخطيط</span>
+                            <h3>تجديد المطبخ</h3>
+                            <p>تركيب مطبخ جديد باستخدام خزانات معاد تدويرها وطلاء غير سام</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-calendar-alt"></i> يبدأ بعد أسبوع</span>
+                                <span><i class="fas fa-dollar-sign"></i> 12,000 دج</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="ترميم الحمام">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-status status-completed">مكتمل</span>
+                            <h3>ترميم الحمام</h3>
+                            <p>إعادة تأهيل الحمام الرئيسي باستخدام مواد موفرة للمياه</p>
+                            <div class="project-meta">
+                                <span><i class="fas fa-check-circle"></i> مكتمل</span>
+                                <span><i class="fas fa-dollar-sign"></i> 6,200 دج</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 style="margin-top: 3rem;">المهام القادمة</h2>
+                
+                <div class="tasks-list" style="background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow); margin-top: 1rem;">
+                    <div class="task" style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #eee;">
+                        <input type="checkbox" id="task1" style="margin-left: 1rem;">
+                        <label for="task1" style="flex: 1;">التقاط قياسات غرفة المعيشة</label>
+                        <span style="color: var(--text-light); font-size: 0.9rem;">غداً 10 ص</span>
+                    </div>
+                    
+                    <div class="task" style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid #eee;">
+                        <input type="checkbox" id="task2" style="margin-left: 1rem;">
+                        <label for="task2" style="flex: 1;">مقابلة مع مقاول الأرضيات</label>
+                        <span style="color: var(--text-light); font-size: 0.9rem;">بعد غد 2 م</span>
+                    </div>
+                    
+                    <div class="task" style="display: flex; align-items: center; padding: 1rem;">
+                        <input type="checkbox" id="task3" style="margin-left: 1rem;">
+                        <label for="task3" style="flex: 1;">دفع الدفعة الأولى لمشروع المطبخ</label>
+                        <span style="color: var(--text-light); font-size: 0.9rem;">الجمعة القادمة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Education Page -->
+    <div class="page" id="education-page">
+        <h1 class="page-title">التوعية والموارد التعليمية</h1>
+        
+        <div class="education-grid">
+            <div class="education-card">
+                <div class="education-image">
+                    <img src="https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="المواد الصديقة للبيئة">
+                </div>
+                <div class="education-info">
+                    <span class="education-category">مواد بناء</span>
+                    <h3>دليل شامل لاختيار مواد البناء الصديقة للبيئة</h3>
+                    <p>تعرف على أفضل المواد المستدامة لترميم منزلك وتأثيرها الإيجابي على البيئة</p>
+                    <div class="education-meta">
+                        <span><i class="fas fa-clock"></i> 10 دقائق قراءة</span>
+                        <span><i class="fas fa-eye"></i> 1,245 مشاهدة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="education-card">
+                <div class="education-image">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="ترشيد استهلاك الطاقة">
+                </div>
+                <div class="education-info">
+                    <span class="education-category">ترشيد الطاقة</span>
+                    <h3>كيفية توفير الطاقة في منزلك بعد الترميم</h3>
+                    <p>نصائح عملية لتقليل فواتير الطاقة مع الحفاظ على راحة منزلك</p>
+                    <div class="education-meta">
+                        <span><i class="fas fa-clock"></i> 8 دقائق قراءة</span>
+                        <span><i class="fas fa-eye"></i> 987 مشاهدة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="education-card">
+                <div class="education-image">
+                    <img src="https://images.unsplash.com/photo-1600607688066-890987f09055?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="الحدائق المستدامة">
+                </div>
+                <div class="education-info">
+                    <span class="education-category">حدائق مستدامة</span>
+                    <h3>تصميم حدائق مستدامة مع استغلال مياه الأمطار</h3>
+                    <p>طرق مبتكرة لتصميم حدائق جميلة مع الحفاظ على الموارد المائية</p>
+                    <div class="education-meta">
+                        <span><i class="fas fa-clock"></i> 12 دقائق قراءة</span>
+                        <span><i class="fas fa-eye"></i> 1,532 مشاهدة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="education-card">
+                <div class="education-image">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="الطاقة الشمسية">
+                </div>
+                <div class="education-info">
+                    <span class="education-category">طاقة متجددة</span>
+                    <h3>دليل تركيب أنظمة الطاقة الشمسية في المنازل</h3>
+                    <p>كل ما تحتاج معرفته عن تكاليف وفوائد أنظمة الطاقة الشمسية للمنازل</p>
+                    <div class="education-meta">
+                        <span><i class="fas fa-clock"></i> 15 دقائق قراءة</span>
+                        <span><i class="fas fa-eye"></i> 2,100 مشاهدة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="education-card">
+                <div class="education-image">
+                    <img src="https://images.unsplash.com/photo-1600585152915-d208bec867a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2052&q=80" alt="إعادة التدوير">
+                </div>
+                <div class="education-info">
+                    <span class="education-category">إعادة التدوير</span>
+                    <h3>كيفية إعادة تدوير مواد البناء القديمة</h3>
+                    <p>أفكار مبتكرة لإعادة استخدام مواد البناء في مشاريع جديدة</p>
+                    <div class="education-meta">
+                        <span><i class="fas fa-clock"></i> 7 دقائق قراءة</span>
+                        <span><i class="fas fa-eye"></i> 876 مشاهدة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="education-card">
+                <div class="education-image">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80" alt="التمويل الأخضر">
+                </div>
+                <div class="education-info">
+                    <span class="education-category">تمويل</span>
+                    <h3>التمويل الأخضر لمشاريع الترميم المستدامة</h3>
+                    <p>تعرف على برامج التمويل المتاحة لمشاريع الترميم الصديقة للبيئة</p>
+                    <div class="education-meta">
+                        <span><i class="fas fa-clock"></i> 9 دقائق قراءة</span>
+                        <span><i class="fas fa-eye"></i> 1,020 مشاهدة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partners Page -->
+    <div class="page" id="partners-page">
+        <h1 class="page-title">شركاؤنا في الاستدامة</h1>
+        
+        <div class="partner-card">
+            <div class="partner-logo-large">
+                <img src="https://via.placeholder.com/150x80?text=Green+Build" alt="Green Build">
+            </div>
+            <div class="partner-info">
+                <h3>Green Build</h3>
+                <p>مزود رائد لمواد البناء الصديقة للبيئة، يقدم منتجات مستدامة عالية الجودة بأسعار تنافسية.</p>
+                <div class="partner-offer">خصم 15% لأعضاء Co Reno على جميع المنتجات</div>
+            </div>
+        </div>
+        
+        <div class="partner-card">
+            <div class="partner-logo-large">
+                <img src="https://via.placeholder.com/150x80?text=Eco+Solutions" alt="Eco Solutions">
+            </div>
+            <div class="partner-info">
+                <h3>Eco Solutions</h3>
+                <p>شركة متخصصة في حلول الطاقة المتجددة والأنظمة الذكية لترشيد استهلاك الطاقة في المباني.</p>
+                <div class="partner-offer">استشارات مجانية لأول 100 مشترك في المنصة</div>
+            </div>
+        </div>
+        
+        <div class="partner-card">
+            <div class="partner-logo-large">
+                <img src="https://via.placeholder.com/150x80?text=Sustainable+Wood" alt="Sustainable Wood">
+            </div>
+            <div class="partner-info">
+                <h3>Sustainable Wood</h3>
+                <p>مورد للأخشاب المعاد تدويرها والمصادر بشكل مستدام، مع شهادات بيئية معتمدة.</p>
+                <div class="partner-offer">توصيل مجاني لجميع الطلبات فوق 2000 دج</div>
+            </div>
+        </div>
+        
+        <div class="partner-card">
+            <div class="partner-logo-large">
+                <img src="https://via.placeholder.com/150x80?text=Water+Save" alt="Water Save">
+            </div>
+            <div class="partner-info">
+                <h3>Water Save</h3>
+                <p>خبراء في حلول ترشيد استهلاك المياه، أنظمة الري الذكية، وإعادة استخدام المياه.</p>
+                <div class="partner-offer">تركيب مجاني لأنظمة ترشيد المياه لأول 50 مشترك</div>
+            </div>
+        </div>
+        
+        <div class="partner-card">
+            <div class="partner-logo-large">
+                <img src="https://via.placeholder.com/150x80?text=Green+Finance" alt="Green Finance">
+            </div>
+            <div class="partner-info">
+                <h3>Green Finance</h3>
+                <p>مؤسسة تمويلية متخصصة في دعم المشاريع البيئية المستدامة بفائدة مخفضة.</p>
+                <div class="partner-offer">تمويل يصل إلى 100,000 دج بفائدة 2% لأعضاء المنصة</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="page" id="profile-page">
+        <h1 class="page-title">الملف الشخصي</h1>
+        
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="محمد أحمد">
+            </div>
+            <div class="profile-info">
+                <h2>محمد أحمد</h2>
+                <div class="profile-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>(24 تقييم)</span>
+                </div>
+                <div>
+                    <span class="profile-badge"><i class="fas fa-check-circle"></i> حساب موثّق</span>
+                    <span class="profile-badge"><i class="fas fa-leaf"></i> محترف أخضر</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active"><i class="fas fa-user"></i> نظرة عامة</a></li>
+                    <li><a href="#"><i class="fas fa-briefcase"></i> مشاريعي</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> التقييمات</a></li>
+                    <li><a href="#"><i class="fas fa-lock"></i> الأمان</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                    <li><a href="#"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+                </ul>
+            </div>
+            
+            <div class="dashboard-content">
+                <h2>نظرة عامة</h2>
+                
+                <div class="stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div style="background-color: var(--light-color); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">12</h3>
+                        <p>المشاريع المكتملة</p>
+                    </div>
+                    
+                    <div style="background-color: var(--light-color); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">4.7</h3>
+                        <p>متوسط التقييمات</p>
+                    </div>
+                    
+                    <div style="background-color: var(--light-color); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">98%</h3>
+                        <p>رضا العملاء</p>
+                    </div>
+                    
+                    <div style="background-color: var(--light-color); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">5</h3>
+                        <p>الشهادات المهنية</p>
+                    </div>
+                </div>
+                
+                <h2>آخر التقييمات</h2>
+                
+                <div class="reviews" style="margin-top: 1.5rem;">
+                    <div style="background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow); margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3>عمر عبد الله</h3>
+                            <div style="color: #f39c12;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p>"محمد محترف جداً والتزم بالمواصفات البيئية التي طلبتها. المشروع تم بتكلفة أقل من المتوقع وبجودة عالية."</p>
+                        <div style="color: var(--text-light); margin-top: 1rem; font-size: 0.9rem;">
+                            <i class="fas fa-clock"></i> 5 أيام مضت
+                        </div>
+                    </div>
+                    
+                    <div style="background-color: white; padding: 1.5rem; border-radius: 8px; box-shadow: var(--shadow);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <h3>سارة محمد</h3>
+                            <div style="color: #f39c12;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <p>"عمل رائع في ترميم المطبخ، استخدم مواد صديقة للبيئة وكانت النتيجة ممتازة. التأخير الطفيف كان بسبب ظروف خارجة عن إرادته."</p>
+                        <div style="color: var(--text-light); margin-top: 1rem; font-size: 0.9rem;">
+                            <i class="fas fa-clock"></i> 3 أسابيع مضت
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages Page -->
+    <div class="page" id="messages-page">
+        <h1 class="page-title">الرسائل</h1>
+        
+        <div class="messages-container">
+            <div class="conversations-list">
+                <div class="conversation active">
+                    <div class="conversation-header">
+                        <div class="conversation-user">
+                            <div class="conversation-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="أحمد السليم">
+                            </div>
+                            <h3>أحمد السليم</h3>
+                        </div>
+                        <span class="conversation-time">10:30 ص</span>
+                    </div>
+                    <p class="conversation-preview">شكراً على العمل الرائع في ترميم غرفة المعيشة. هل يمكنني...</p>
+                </div>
+                
+                <div class="conversation">
+                    <div class="conversation-header">
+                        <div class="conversation-user">
+                            <div class="conversation-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="سارة الناصر">
+                            </div>
+                            <h3>سارة الناصر</h3>
+                        </div>
+                        <span class="conversation-time">أمس</span>
+                    </div>
+                    <p class="conversation-preview">أود استشارتك بخصوص مشروع الترميم الجديد...</p>
+                </div>
+                
+                <div class="conversation">
+                    <div class="conversation-header">
+                        <div class="conversation-user">
+                            <div class="conversation-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="خالد الفهد">
+                            </div>
+                            <h3>خالد الفهد</h3>
+                        </div>
+                        <span class="conversation-time">٢٤/٠٦</span>
+                    </div>
+                    <p class="conversation-preview">هل يمكنك تقديم عرض سعر لترميم الحمام؟</p>
+                </div>
+                
+                <div class="conversation">
+                    <div class="conversation-header">
+                        <div class="conversation-user">
+                            <div class="conversation-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="نورة عبد الرحمن">
+                            </div>
+                            <h3>نورة عبد الرحمن</h3>
+                        </div>
+                        <span class="conversation-time">٢٣/٠٦</span>
+                    </div>
+                    <p class="conversation-preview">شكراً على النصيحة بخصوص مواد البناء...</p>
+                </div>
+            </div>
+            
+            <div class="message-view">
+                <div class="message-header">
+                    <h3>أحمد السليم</h3>
+                </div>
+                
+                <div class="message-body">
+                    <div class="message received">
+                        <div class="message-content">
+                            <p>مرحباً محمد، شكراً على العمل الرائع في ترميم غرفة المعيشة. هل يمكنني الحصول على فاتورة مفصلة للمواد المستخدمة؟</p>
+                        </div>
+                        <div class="message-time">10:30 ص</div>
+                    </div>
+                    
+                    <div class="message sent">
+                        <div class="message-content">
+                            <p>أهلًا أحمد، بالتأكيد. سأرسل لك الفاتورة خلال ساعة. هل هناك أي شيء آخر تحتاجه؟</p>
+                        </div>
+                        <div class="message-time">10:35 ص</div>
+                    </div>
+                    
+                    <div class="message received">
+                        <div class="message-content">
+                            <p>شكراً لك. أود أيضاً أن أسأل عن إمكانية تمديد المشروع ليشمل تجديد مدخل المنزل بنفس المواد المستدامة.</p>
+                        </div>
+                        <div class="message-time">10:40 ص</div>
+                    </div>
+                    
+                    <div class="message sent">
+                        <div class="message-content">
+                            <p>نعم بالطبع، يمكنني إعداد عرض سعر خاص لتجديد المدخل خلال 24 ساعة. هل تود أن أزورك غداً لرؤية المساحة؟</p>
+                        </div>
+                        <div class="message-time">10:42 ص</div>
+                    </div>
+                </div>
+                
+                <div class="message-input">
+                    <input type="text" placeholder="اكتب رسالتك هنا...">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Page -->
+    <div class="page" id="support-page">
+        <h1 class="page-title">الدعم الفني والمساعدة</h1>
+        
+        <div class="support-tabs">
+            <div class="support-tab active" onclick="openSupportTab('faq')">الأسئلة الشائعة</div>
+            <div class="support-tab" onclick="openSupportTab('contact')">اتصل بنا</div>
+            <div class="support-tab" onclick="openSupportTab('security')">الأمان والخصوصية</div>
+        </div>
+        
+        <div class="support-content active" id="faq-content">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    كيف يمكنني إنشاء حساب جديد على المنصة؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>لإنشاء حساب جديد، انقر على زر "إنشاء حساب" في أعلى الصفحة، ثم املأ المعلومات المطلوبة مثل الاسم، البريد الإلكتروني، وكلمة المرور. بعد التأكد من صحة المعلومات، انقر على زر التسجيل.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    كيف يمكنني إضافة مشروع جديد؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>بعد تسجيل الدخول، انتقل إلى صفحة "المشاريع"، ثم انقر على "مشروع جديد". املأ تفاصيل المشروع مثل النوع، الموقع، الميزانية، والمواصفات البيئية المطلوبة. يمكنك أيضاً رفع صور أو مخططات للمشروع.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    كيف تتم عملية الدفع على المنصة؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نقدم عدة خيارات دفع آمنة تشمل: بطاقات الائتمان، التحويل البنكي، ومدفوعات عبر محافظ إلكترونية. يتم تأمين جميع المعاملات باستخدام تشفير SSL عالي الجودة لحماية معلوماتك المالية.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    كيف يمكنني تغيير اللغة في الواجهة؟
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>انقر على قائمة اللغة في أعلى الصفحة (بجانب اسم المستخدم)، ثم اختر اللغة المطلوبة من القائمة المنسدلة. ستتغير واجهة المنصة فوراً إلى اللغة التي اخترتها.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="support-content" id="contact-content">
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">الموضوع</label>
+                    <select id="subject">
+                        <option value="">اختر موضوع الرسالة</option>
+                        <option value="technical">مشكلة فنية</option>
+                        <option value="billing">استفسار عن الفواتير</option>
+                        <option value="project">استفسار عن مشروع</option>
+                        <option value="other">موضوع آخر</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">الرسالة</label>
+                    <textarea id="message" placeholder="صف مشكلتك أو استفسارك بالتفصيل"></textarea>
+                </div>
+                
+                <button class="btn btn-primary">إرسال الرسالة</button>
+            </div>
+        </div>
+        
+        <div class="support-content" id="security-content">
+            <div style="background-color: white; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow);">
+                <h2 style="margin-bottom: 1.5rem;">حماية بياناتك وأمان حسابك</h2>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">نقاط الأمان الأساسية</h3>
+                    <ul style="list-style-type: disc; padding-right: 1.5rem;">
+                        <li style="margin-bottom: 0.8rem;">جميع البيانات الشخصية والمالية مشفرة باستخدام تقنية SSL 256-bit</li>
+                        <li style="margin-bottom: 0.8rem;">لا نقوم بتخزين أي معلومات بطاقات ائتمان على خوادمنا</li>
+                        <li style="margin-bottom: 0.8rem;">نقوم بعمليات تدقيق أمنية منتظمة للكشف عن أي ثغرات</li>
+                        <li style="margin-bottom: 0.8rem;">نلتزم بمعايير حماية البيانات العالمية (GDPR)</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">نصائح لحماية حسابك</h3>
+                    <ul style="list-style-type: disc; padding-right: 1.5rem;">
+                        <li style="margin-bottom: 0.8rem;">استخدم كلمة مرور قوية تحتوي على أحرف كبيرة وصغيرة وأرقام ورموز</li>
+                        <li style="margin-bottom: 0.8rem;">لا تشارك بيانات الدخول الخاصة بك مع أي شخص</li>
+                        <li style="margin-bottom: 0.8rem;">قم بتحديث كلمة المرور بشكل دوري (كل 3 أشهر على الأقل)</li>
+                        <li style="margin-bottom: 0.8rem;">تفقد نشاط الحساب بانتظام من خلال صفحة الأمان</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">الإبلاغ عن مشكلات أمنية</h3>
+                    <p>إذا لاحظت أي نشاط مشبوه أو تعرضت لمشكلة أمنية، يرجى التواصل معنا فوراً على <a href="mailto:security@coreno.com" style="color: var(--primary-color);">security@coreno.com</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="page" id="login-page">
+        <h1 class="page-title">تسجيل الدخول</h1>
+        
+        <div style="max-width: 500px; margin: 0 auto; background-color: white; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow);">
+            <div class="form-group">
+                <label for="login-email">البريد الإلكتروني</label>
+                <input type="email" id="login-email" placeholder="أدخل بريدك الإلكتروني">
+            </div>
+            
+            <div class="form-group">
+                <label for="login-password">كلمة المرور</label>
+                <input type="password" id="login-password" placeholder="أدخل كلمة المرور">
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <div>
+                    <input type="checkbox" id="remember">
+                    <label for="remember">تذكرني</label>
+                </div>
+                <a href="#" style="color: var(--primary-color);">هل نسيت كلمة المرور؟</a>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem;">تسجيل الدخول</button>
+            
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee;">
+                <p>ليس لديك حساب؟ <a href="#" style="color: var(--primary-color);" onclick="showPage('register')">إنشاء حساب جديد</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div class="page" id="register-page">
+        <h1 class="page-title">إنشاء حساب جديد</h1>
+        
+        <div style="max-width: 500px; margin: 0 auto; background-color: white; padding: 2rem; border-radius: 8px; box-shadow: var(--shadow);">
+            <div class="form-group">
+                <label for="register-name">الاسم الكامل</label>
+                <input type="text" id="register-name" placeholder="أدخل اسمك الكامل">
+            </div>
+            
+            <div class="form-group">
+                <label for="register-email">البريد الإلكتروني</label>
+                <input type="email" id="register-email" placeholder="أدخل بريدك الإلكتروني">
+            </div>
+            
+            <div class="form-group">
+                <label for="register-phone">رقم الهاتف</label>
+                <input type="tel" id="register-phone" placeholder="أدخل رقم هاتفك">
+            </div>
+            
+            <div class="form-group">
+                <label for="register-password">كلمة المرور</label>
+                <input type="password" id="register-password" placeholder="أنشئ كلمة مرور قوية">
+            </div>
+            
+            <div class="form-group">
+                <label for="register-confirm">تأكيد كلمة المرور</label>
+                <input type="password" id="register-confirm" placeholder="أعد إدخال كلمة المرور">
+            </div>
+            
+            <div class="form-group">
+                <label for="user-type">نوع الحساب</label>
+                <select id="user-type">
+                    <option value="">اختر نوع الحساب</option>
+                    <option value="homeowner">صاحب منزل</option>
+                    <option value="professional">محترف (مقاول، مهندس)</option>
+                    <option value="supplier">مورد</option>
+                </select>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <input type="checkbox" id="terms">
+                <label for="terms">أوافق على <a href="#" style="color: var(--primary-color);">الشروط والأحكام</a> و <a href="#" style="color: var(--primary-color);">سياسة الخصوصية</a></label>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem;">إنشاء حساب</button>
+            
+            <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee;">
+                <p>لديك حساب بالفعل؟ <a href="#" style="color: var(--primary-color);" onclick="showPage('login')">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <a href="#" class="footer-logo">
+                    <i class="fas fa-leaf"></i>
+                    Co <span>Reno</span> M&D
+                </a>
+                <p>منصة رائدة في مجال الترميم الاقتصادي الصديق للبيئة، تهدف إلى ربط أصحاب المشاريع بالمهنيين والموردين لتقديم حلول مستدامة واقتصادية و البناء المشترك .</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+                    <li><a href="#" onclick="showPage('marketplace')">السوق</a></li>
+                    <li><a href="#" onclick="showPage('education')">التوعية</a></li>
+                    <li><a href="#" onclick="showPage('partners')">الشركاء</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>الحساب</h3>
+                <ul>
+                    <li><a href="#" onclick="showPage('login')">تسجيل الدخول</a></li>
+                    <li><a href="#" onclick="showPage('register')">إنشاء حساب</a></li>
+                    <li><a href="#" onclick="showPage('profile')">الملف الشخصي</a></li>
+                    <li><a href="#" onclick="showPage('messages')">الرسائل</a></li>
+                    <li><a href="#" onclick="showPage('support')">الدعم</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>اتصل بنا</h3>
+                <p><i class="fas fa-map-marker-alt"></i> العاصمة الجزائر</p>
+                <p><i class="fas fa-phone"></i>0676299420</p>
+                <p><i class="fas fa-envelope"></i> douamehdi@gmail.com</p>
+                <p><i class="fas fa-clock"></i> الأحد - الخميس: 8 ص - 5 م</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2023 Co Reno M&D. جميع الحقوق محفوظة     Powerd by KRM.</p
+            
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('mobileNav').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            
+            return false;
+        }
+        
+        // Testimonials slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.slider-dot');
+        
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            document.getElementById('testimonialsContainer').style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update active dot
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            goToTestimonial(currentTestimonial);
+        }, 5000);
+        
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileNav').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        });
+        
+        document.getElementById('closeMobileMenu').addEventListener('click', function() {
+            document.getElementById('mobileNav').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        });
+        
+        document.getElementById('overlay').addEventListener('click', function() {
+            document.getElementById('mobileNav').classList.remove('active');
+            this.classList.remove('active');
+        });
+        
+        // FAQ toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+        
+        // Support tabs
+        function openSupportTab(tabId) {
+            // Hide all tab content
+            document.querySelectorAll('.support-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.support-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show the selected tab
+            document.getElementById(tabId + '-content').classList.add('active');
+            
+            // Add active class to the clicked tab
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Back to top button
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+        
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in:not(.animated)');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                // If element is in viewport
+                if(position.top < window.innerHeight && position.bottom >= 0) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+        
+        // Initialize animations
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html> 
